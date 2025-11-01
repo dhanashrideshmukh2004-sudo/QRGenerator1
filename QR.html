@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Generator</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: brown;
+        }
+        .container {
+            width: 300px;
+            min-height: 300px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 2px 2px rgba(0, 0, 0, 0.1);
+            border: 1px solid white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        p {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        input {
+            width: 250px;
+            height: 35px;
+            border-radius: 10px;
+            border: 1px solid rgb(208, 199, 199);
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 20px;
+            box-shadow: 2px 2px rgba(0, 0, 0, 0.1) inset;
+            margin-bottom: 10px;
+        }
+        button {
+            width: 200px;
+            height: 50px;
+            margin-top: 10px;
+            border-radius: 10px;
+            border: 1px solid white;
+            background-color: blueviolet;
+            color: white;
+            font-size: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        #img-box {
+            width: 200px;
+            border-radius: 10px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 1s;
+        }
+        #img-box img {
+            width: 100%;
+            padding: 10px;
+        }
+        #img-box.show {
+            max-height: 200px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <p>Enter Your Text or URL</p>
+        <input type="text" id="qr-text" placeholder="Text or URL">
+        <button class="btn">Generate QR Code</button>
+        <div id="img-box">
+            <img src="" id="qr-img" alt="">
+        </div>
+    </div>
+    <script>
+        const btnEle = document.querySelector(".btn");
+        const imgEle = document.getElementById("qr-img");
+        const boxEle = document.getElementById("img-box");
+        const inputEle = document.getElementById("qr-text");
+
+        btnEle.addEventListener("click", () => {
+            if (inputEle.value.length > 0) {
+                imgEle.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${inputEle.value}`;
+                boxEle.classList.add("show");
+            }
+        });
+    </script>
+</body>
+</html>
